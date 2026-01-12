@@ -2,6 +2,7 @@ import express, { type Application, type Request, type Response } from "express"
 import cors from "cors"
 import cookieParser from "cookie-parser"
 import { envVars } from "./app/config/env.js"
+import { router } from "./app/routes/index.js"
 
 const app: Application = express()
 
@@ -24,6 +25,8 @@ app.get('/', (req: Request, res: Response) => {
         timeStamp: new Date().toISOString()
     })
 });
+
+app.use('/api', router)
 
 
 
