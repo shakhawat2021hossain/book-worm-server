@@ -3,6 +3,8 @@ import cors from "cors"
 import cookieParser from "cookie-parser"
 import { envVars } from "./app/config/env.js"
 import { router } from "./app/routes/index.js"
+import globalErrorHandler from "./app/middlewares/globalErrorHandler.js"
+import notFound from "./app/middlewares/notFound.js"
 
 const app: Application = express()
 
@@ -27,6 +29,11 @@ app.get('/', (req: Request, res: Response) => {
 });
 
 app.use('/api', router)
+
+
+
+app.use(globalErrorHandler);
+app.use(notFound)
 
 
 
