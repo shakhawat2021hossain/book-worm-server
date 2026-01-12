@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
 import app from "./app.js";
 import { envVars } from "./app/config/env.js";
+import { adminSeed } from "./app/utils/adminSeed.js";
 
 const port = envVars.PORT || 5000;
 const startServer = async () => {
@@ -20,4 +21,5 @@ const startServer = async () => {
 
 (async()=>{
     await startServer()
+    await adminSeed()
 })()
