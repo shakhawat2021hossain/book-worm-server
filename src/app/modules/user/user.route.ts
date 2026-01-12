@@ -6,16 +6,15 @@ import { userController } from "./user.controller.js";
 const router = Router();
 
 
-// Protected routes
 router.get("/profile", auth(Role.ADMIN, Role.USER), userController.getProfile);
 router.patch("/profile", auth(Role.ADMIN, Role.USER), userController.updateProfile);
-router.post("/shelf", auth(Role.USER), userController.addBookToShelf);
-router.patch("/shelf/progress", auth(Role.USER), userController.updateReadingProgress);
+router.post("/add-to-shelf", auth(Role.USER), userController.addBookToShelf);
+router.patch("/update-progress", auth(Role.USER), userController.updateReadingProgress);
 
 // Admin only
-router.get("/get-all", auth("ADMIN"), userController.getAllUsers); // View all users
-router.patch("/update-role", auth("ADMIN"), userController.changeUserRole); // Change role
-router.delete("/:userId", auth("ADMIN"), userController.deleteUser); // Delete user
+router.get("/get-all", auth("ADMIN"), userController.getAllUsers);
+router.patch("/update-role", auth("ADMIN"), userController.changeUserRole); 
+router.delete("/:userId", auth("ADMIN"), userController.deleteUser); 
 
 
 export const userRoutes = router;

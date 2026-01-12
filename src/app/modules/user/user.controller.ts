@@ -38,9 +38,10 @@ const addBookToShelf = catchAsync(async (req: Request, res: Response) => {
     });
 });
 
+
 const updateReadingProgress = catchAsync(async (req: Request, res: Response) => {
-    const { bookId, pagesRead, percentage } = req.body;
-    const result = await userService.updateReadingProgress(req.user?.userId as string, bookId, pagesRead, percentage);
+    const { bookId, pagesRead } = req.body;
+    const result = await userService.updateReadingProgress(req.user?.userId as string, bookId, Number(pagesRead));
     sendResponse(res, {
         statusCode: StatusCodes.OK,
         success: true,
@@ -50,7 +51,6 @@ const updateReadingProgress = catchAsync(async (req: Request, res: Response) => 
 });
 
 
-// Fetch all users (Admin)
 const getAllUsers = catchAsync(async (req, res) => {
     const users = await User.find().select("-password").sort({ createdAt: -1 });
     sendResponse(res, {
@@ -61,7 +61,6 @@ const getAllUsers = catchAsync(async (req, res) => {
     });
 });
 
-// Change role (Admin)
 const changeUserRole = catchAsync(async (req, res) => {
     const { userId, role } = req.body;
     const result = await userService.changeUserRole(userId, role);
@@ -73,7 +72,6 @@ const changeUserRole = catchAsync(async (req, res) => {
     });
 });
 
-// Delete a user (Admin)
 const deleteUser = catchAsync(async (req, res) => {
     const { userId } = req.params;
     const user = await User.findByIdAndDelete(userId);
